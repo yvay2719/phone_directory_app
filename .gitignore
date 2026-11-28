@@ -1,15 +1,26 @@
+# Build files
+build/
 phonebook
+*.o
+
+# Test executables
 contact_tests
 validator_tests
 file_storage_tests
+phonebook_tests
+
+# Test data
 test_contacts.txt
 test_contacts.txt.tmp
-*.o
-.DS_Store
+test_phonebook.txt
+test_phonebook.txt.tmp
+
+# Application data
+contacts.txt
+contacts.txt.tmp
+
+# IDE settings
 .vscode/
 
-phonebook_tests
-test_phonebook.txt
-test_phonebook.txt.tmp 
-contacts.txt
-build/
+# macOS
+.DS_Store

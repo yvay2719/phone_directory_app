@@ -75,3 +75,54 @@ ctest --test-dir build --output-on-failure
 - Поля объектов класса имеют префикс 'm_'.
 - Для обеспечения инкапсуляции поля классов объявляются в секции 'private'.
 
+## Task 2 — Qt GUI and PostgreSQL
+
+### Technologies
+
+- C++17
+- Qt 6 (Qt Widgets, Qt SQL)
+- PostgreSQL 17
+- CMake
+
+### Build
+
+```bash
+cmake -S . -B build -DCMAKE_PREFIX_PATH="$(brew --prefix qt)"
+cmake --build build
+```
+
+### Run GUI with File Storage
+
+```bash
+./build/phonebook_gui
+```
+
+### Run GUI with PostgreSQL
+
+```bash
+./build/phonebook_gui --db
+```
+
+### Run Console Application
+
+```bash
+./build/phonebook
+```
+
+### Run Tests
+
+```bash
+ctest --test-dir build --output-on-failure
+```
+
+### Database Setup
+
+Start PostgreSQL and create the database:
+
+```bash
+brew services start postgresql@17
+createdb phone_directory
+psql -d phone_directory -f sql/schema.sql
+```
+
+The PostgreSQL application requires the Qt QPSQL driver.
