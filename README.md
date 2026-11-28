@@ -19,6 +19,32 @@ E-mail должен содержать в себе имя пользовател
 Приложение должно позволять добавлять/удалять записи, а также редактировать все поля. Осуществлять сортировку отображаемых данных по указанному полю и поиск по нескольким полям.
 Для удобного представления данных пользователю, можно использовать таблицы (см. классы QTableWidget, QTableView) + получаем бесплатную сортировку по полям.
 
+## Build and Run
+
+### Requirements
+
+- C++17 compatible compiler
+- CMake 3.16 or later
+
+### Build
+
+```bash
+cmake -S . -B build
+cmake --build build
+```
+
+### Run
+
+```bash
+./build/phonebook
+```
+
+### Run Tests
+
+```bash
+ctest --test-dir build --output-on-failure
+```
+
 ## Архитектура приложения
 
 ### Основные классы и их назначение
@@ -49,3 +75,54 @@ E-mail должен содержать в себе имя пользовател
 - Поля объектов класса имеют префикс 'm_'.
 - Для обеспечения инкапсуляции поля классов объявляются в секции 'private'.
 
+## Task 2 — Qt GUI and PostgreSQL
+
+### Technologies
+
+- C++17
+- Qt 6 (Qt Widgets, Qt SQL)
+- PostgreSQL 17
+- CMake
+
+### Build
+
+```bash
+cmake -S . -B build -DCMAKE_PREFIX_PATH="$(brew --prefix qt)"
+cmake --build build
+```
+
+### Run GUI with File Storage
+
+```bash
+./build/phonebook_gui
+```
+
+### Run GUI with PostgreSQL
+
+```bash
+./build/phonebook_gui --db
+```
+
+### Run Console Application
+
+```bash
+./build/phonebook
+```
+
+### Run Tests
+
+```bash
+ctest --test-dir build --output-on-failure
+```
+
+### Database Setup
+
+Start PostgreSQL and create the database:
+
+```bash
+brew services start postgresql@17
+createdb phone_directory
+psql -d phone_directory -f sql/schema.sql
+```
+
+The PostgreSQL application requires the Qt QPSQL driver.
